@@ -1483,20 +1483,3 @@ function SavedPosts({ brand, posts, setPosts, brandColor, accentColor, goTo }) {
     </div>
   );
 }
-
-// TypeToggle used inside components needs to be defined here
-function TypeToggle({ value, onChange, brandColor, accentColor }) {
-  return (
-    <div style={{ display: "flex", background: D.surface, border: `1px solid ${D.border}`, borderRadius: 8, padding: 3, gap: 3 }}>
-      {[{ v: "sm", l: "📱 Social Media" }, { v: "ad", l: "📣 Meta Ad" }].map(opt => (
-        <button key={opt.v} onClick={() => onChange(opt.v)} style={{
-          flex: 1, padding: "7px 10px", borderRadius: 6, border: "none", cursor: "pointer",
-          fontSize: 11, fontFamily: "inherit", transition: "all 0.2s",
-          background: value === opt.v ? (opt.v === "ad" ? accentColor : brandColor) : "transparent",
-          color: value === opt.v ? "#fff" : D.textDim,
-          fontWeight: value === opt.v ? 600 : 400,
-        }}>{opt.l}</button>
-      ))}
-    </div>
-  );
-}
